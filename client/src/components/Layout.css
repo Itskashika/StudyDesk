@@ -1,0 +1,325 @@
+
+/* =====================================
+   STUDYSPACE - GLOBAL DESIGN SYSTEM
+===================================== */
+
+:root {
+    --bg: #f5f5fc;
+    --surface: #ffffff;
+    --ink: #252642;
+    --muted: #777891;
+    --primary: #7665ed;
+    --primary-dark: #5e4ed0;
+    --mint: #35bfb0;
+    --coral: #f47f9f;
+    --border: #e9e8f3;
+    --sidebar: #17172e;
+    --sidebar-muted: #b8b8d0;
+    --shadow: 0 8px 28px rgba(39, 35, 91, 0.07);
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(118, 101, 237, 0.45);
+    outline-offset: 3px;
+}
+
+/* =====================================
+   APP LAYOUT
+===================================== */
+
+.app-layout {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 90% 5%,
+            rgba(118, 101, 237, 0.07),
+            transparent 25%
+        ),
+        var(--bg);
+}
+
+.app-body {
+    display: flex;
+    min-height: calc(100vh - 72px);
+}
+
+/* =====================================
+   TOP NAVBAR
+===================================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 72px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand {
+    margin: 0;
+    color: var(--ink);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar-right span {
+    color: #555671;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.navbar-right button {
+    border: 1px solid #e6e2ff;
+    background: #f0edff;
+    color: var(--primary-dark);
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.navbar-right button:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    position: sticky;
+    top: 72px;
+    align-self: flex-start;
+    width: 245px;
+    min-width: 245px;
+    height: calc(100vh - 72px);
+    padding: 30px 17px;
+    background: var(--sidebar);
+    color: white;
+}
+
+.sidebar-heading {
+    margin: 0 0 22px 13px;
+    color: #8989ad;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu li {
+    margin-bottom: 7px;
+}
+
+.sidebar-menu a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 13px 15px;
+    border-radius: 11px;
+    color: var(--sidebar-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.sidebar-menu a:hover {
+    color: white;
+    background: #292846;
+    transform: translateX(3px);
+}
+
+.sidebar-menu a.active {
+    color: white;
+    background: linear-gradient(110deg, #7665ed, #9282ff);
+    box-shadow: 0 5px 16px rgba(118, 101, 237, 0.25);
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+    overflow-x: hidden;
+    animation: pageEnter 0.45s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+    .app-body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 72px;
+        z-index: 40;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        padding: 9px 12px;
+    }
+
+    .sidebar-heading {
+        display: none;
+    }
+
+    .sidebar-menu {
+        display: flex;
+        gap: 7px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .sidebar-menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sidebar-menu li {
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .sidebar-menu a {
+        padding: 10px 13px;
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .sidebar-menu a:hover {
+        transform: none;
+    }
+
+    .main-content {
+        padding: 22px 16px;
+    }
+
+    .navbar {
+        height: 64px;
+        padding: 0 16px;
+    }
+
+    .app-body {
+        min-height: calc(100vh - 64px);
+    }
+
+    .sidebar {
+        top: 64px;
+    }
+}
+
+@media (max-width: 420px) {
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    .navbar-right {
+        gap: 8px;
+    }
+
+    .navbar-right span {
+        font-size: 12px;
+    }
+
+    .navbar-right button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+/* =====================================
+   ACCESSIBILITY: REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

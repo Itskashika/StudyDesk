@@ -1,0 +1,584 @@
+
+ .preparation-page {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 28px 35px;
+    box-sizing: border-box;
+    color: #252642;
+    animation: preparationEnter .45s ease both;
+}
+/* Hero */
+
+.preparation-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 34px;
+    border-radius: 20px;
+    background: linear-gradient(115deg, #eeeaff, #fff0f5);
+    border: 1px solid #e9e2ff;
+}
+
+.preparation-hero h1 {
+    margin: 10px 0;
+    font-size: 27px;
+}
+
+.preparation-hero p {
+    margin: 0;
+    color: #777891;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.preparation-hero-icon {
+    font-size: 48px;
+}
+
+/* Subject Select */
+
+.preparation-subject-select {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 25px 0;
+    padding: 20px 23px;
+    border: 1px solid #e9e8f3;
+    border-radius: 15px;
+    background: white;
+}
+
+.preparation-subject-select h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+}
+
+.preparation-subject-select p {
+    margin: 0;
+    color: #85849b;
+    font-size: 12px;
+}
+
+.preparation-subject-select select {
+    min-width: 210px;
+    padding: 11px 14px;
+    border: 1px solid #e5e4ef;
+    border-radius: 9px;
+    background: #fcfcff;
+    color: #393951;
+    font-size: 13px;
+    outline: none;
+}
+
+/* Overall Progress */
+
+.tracker-overview {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: 35px;
+    padding: 27px;
+    margin-bottom: 20px;
+    border-radius: 17px;
+    background: white;
+    border: 1px solid #e9e8f3;
+}
+
+.tracker-overview-info > span {
+    color: #9292a8;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.tracker-overview-info h2 {
+    margin: 8px 0 4px;
+    color: #7665ed;
+    font-size: 35px;
+}
+
+.tracker-overview-info p {
+    margin: 0;
+    color: #85849b;
+    font-size: 12px;
+}
+
+.tracker-progress-track {
+    height: 13px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #efedf8;
+}
+
+.tracker-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #7665ed, #b18af4);
+    transition: width 0.4s ease;
+}
+
+.tracker-progress-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    color: #9292a8;
+    font-size: 11px;
+}
+
+/* Stats */
+
+.tracker-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.tracker-stats > div {
+    padding: 19px;
+    border: 1px solid #e9e8f3;
+    border-radius: 14px;
+    background: white;
+}
+
+.tracker-stats span {
+    color: #85849b;
+    font-size: 12px;
+}
+
+.tracker-stats h2 {
+    margin: 8px 0 0;
+    font-size: 24px;
+    color: #393951;
+}
+
+/* Section Heading */
+
+.tracker-section-heading {
+    margin-bottom: 18px;
+}
+
+.tracker-section-heading h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.tracker-section-heading p {
+    margin: 0;
+    color: #85849b;
+    font-size: 13px;
+}
+
+/* Unit Cards */
+
+.tracker-units {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.tracker-unit-card {
+    padding: 22px;
+    border: 1px solid #e9e8f3;
+    border-radius: 16px;
+    background: white;
+    min-width: 0;
+}
+
+.tracker-unit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.tracker-unit-header > div:first-child > span {
+    color: #7665ed;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.7px;
+}
+
+.tracker-unit-header h3 {
+    margin: 7px 0 5px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.tracker-unit-header p {
+    margin: 0;
+    color: #9292a8;
+    font-size: 11px;
+}
+
+.tracker-unit-percentage {
+    color: #7665ed;
+    font-size: 20px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.tracker-unit-progress {
+    height: 6px;
+    margin: 17px 0 20px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #efedf8;
+}
+
+.tracker-unit-progress > div {
+    height: 100%;
+    border-radius: 10px;
+    background: #7665ed;
+    transition: width 0.3s ease;
+}
+
+/* Topics */
+
+.tracker-topic-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.tracker-topic {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-top: 1px solid #f0eff6;
+}
+
+.tracker-topic-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.tracker-topic-number {
+    color: #aaa9ba;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.tracker-topic-name {
+    color: #45455c;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.tracker-topic-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.tracker-status {
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.tracker-status-completed {
+    background: #e8f8f1;
+    color: #269574;
+}
+
+.tracker-status-progress {
+    background: #eeedff;
+    color: #7665ed;
+}
+
+.tracker-status-revision {
+    background: #fff0e7;
+    color: #db8952;
+}
+
+.tracker-status-pending {
+    background: #f0f0f5;
+    color: #85849b;
+}
+
+.tracker-topic-actions select {
+    max-width: 125px;
+    padding: 7px 8px;
+    border: 1px solid #e9e8f3;
+    border-radius: 7px;
+    background: #fcfcff;
+    color: #55556c;
+    font-size: 10px;
+    outline: none;
+}
+
+.tracker-no-topics {
+    color: #9292a8;
+    font-size: 12px;
+}
+
+/* Empty and Error */
+
+.tracker-empty {
+    padding: 65px 20px;
+    text-align: center;
+    border: 1px dashed #dedced;
+    border-radius: 17px;
+    background: white;
+}
+
+.tracker-empty > span {
+    font-size: 35px;
+}
+
+.tracker-empty h3 {
+    margin: 14px 0 7px;
+    font-size: 17px;
+}
+
+.tracker-empty p {
+    color: #85849b;
+    font-size: 13px;
+}
+
+.tracker-error {
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    background: #fff0f0;
+    color: #d14c5a;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+    .tracker-units {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 750px) {
+    .tracker-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tracker-overview {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+@media (max-width: 768px) {
+    .preparation-page {
+        padding: 0 16px 25px;
+    }
+}
+
+@media (max-width: 550px) {
+    .preparation-subject-select {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .preparation-subject-select select {
+        width: 100%;
+    }
+
+    .preparation-hero {
+        padding: 22px;
+    }
+
+    .preparation-hero h1 {
+        font-size: 21px;
+    }
+
+    .tracker-topic {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tracker-topic-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .tracker-topic-actions select {
+        max-width: 160px;
+    }
+}
+
+/* Back button */
+
+.tracker-back-button {
+    border: none;
+    background: transparent;
+    color: #7665ed;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 0;
+    margin-bottom: 12px;
+}
+
+.tracker-back-button:hover {
+    color: #5e4ed0;
+}
+
+/* Previous year questions */
+
+.tracker-questions-section {
+    border-top: 1px solid #eeeef5;
+    margin-top: 22px;
+    padding-top: 20px;
+}
+
+.tracker-questions-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.tracker-questions-heading h4 {
+    font-size: 15px;
+    color: #292943;
+    margin: 0 0 5px;
+}
+
+.tracker-questions-heading p {
+    color: #9999aa;
+    font-size: 11px;
+    margin: 0;
+}
+
+.tracker-question-count {
+    background: #eeeaff;
+    color: #7665ed;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tracker-question-list {
+    display: grid;
+    gap: 10px;
+}
+
+.tracker-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px;
+    background: #faf9fd;
+    border: 1px solid #efedf7;
+    border-radius: 12px;
+    transition: .2s ease;
+}
+
+.tracker-question-attempted {
+    background: #f0faf7;
+    border-color: #d8f0e9;
+}
+
+.tracker-question-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    min-width: 0;
+}
+
+.tracker-question-number {
+    background: #eeeaff;
+    color: #7665ed;
+    padding: 5px 8px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.tracker-question-content p {
+    color: #41415d;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 6px;
+}
+
+.tracker-question-source {
+    color: #9999aa;
+    font-size: 11px;
+}
+
+.tracker-attempted-control {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #777891;
+    font-size: 11px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.tracker-attempted-control input {
+    accent-color: #35bfb0;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.tracker-attempted-control input:disabled {
+    cursor: wait;
+}
+
+.tracker-question-attempted .tracker-attempted-control {
+    color: #269e8c;
+    font-weight: 600;
+}
+
+.tracker-no-questions {
+    background: #faf9fd;
+    color: #9999aa;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .tracker-question {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tracker-questions-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+.tracker-back-button {
+    display: inline-flex !important;
+    align-items: center;
+    color: #7665ed !important;
+    -webkit-text-fill-color: #7665ed !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    padding: 8px 0;
+    margin-bottom: 12px;
+}
+
+.tracker-back-button:hover {
+    color: #5e4ed0 !important;
+    -webkit-text-fill-color: #5e4ed0 !important;
+}

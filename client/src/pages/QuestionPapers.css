@@ -1,0 +1,225 @@
+
+.question-papers-page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-bottom: 35px;
+}
+
+/* Hero */
+.question-papers-hero {
+    background: linear-gradient(120deg, #eeebff, #fceef4);
+    border: 1px solid #e9e3fb;
+    border-radius: 20px;
+    padding: 34px 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.qp-eyebrow {
+    display: inline-block;
+    color: #7665ed;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.question-papers-hero h1 {
+    color: #252642;
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+.question-papers-hero p {
+    color: #777891;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 550px;
+}
+
+.qp-hero-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.7);
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+    flex-shrink: 0;
+}
+
+/* Stats */
+.qp-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 220px));
+    gap: 16px;
+}
+
+.qp-stat-card {
+    background: #fff;
+    border: 1px solid #e9e8f3;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 5px 18px rgba(39, 35, 91, 0.04);
+}
+
+.qp-stat-card span {
+    color: #777891;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.qp-stat-card h2 {
+    color: #7665ed;
+    font-size: 30px;
+    margin: 8px 0 0;
+}
+
+/* Section heading */
+.qp-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.qp-section-heading h2 {
+    color: #252642;
+    font-size: 19px;
+    margin: 0 0 6px;
+}
+
+.qp-section-heading p {
+    color: #89899e;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Paper cards */
+.qp-papers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+.qp-paper-card {
+    background: #fff;
+    border: 1px solid #e9e8f3;
+    border-radius: 17px;
+    padding: 22px;
+    transition: 0.25s ease;
+    box-shadow: 0 5px 18px rgba(39, 35, 91, 0.04);
+}
+
+.qp-paper-card:hover {
+    transform: translateY(-4px);
+    border-color: #cfc8ff;
+    box-shadow: 0 12px 28px rgba(39, 35, 91, 0.09);
+}
+
+.qp-paper-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.qp-paper-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: #f0edff;
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.qp-year {
+    background: #f1efff;
+    color: #7665ed;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.qp-paper-card h3 {
+    color: #252642;
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.qp-paper-card > p {
+    color: #85859b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.qp-paper-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid #eeeef5;
+    margin-top: 20px;
+    padding-top: 14px;
+    color: #777891;
+    font-size: 12px;
+}
+
+/* Empty state */
+.qp-empty-state {
+    background: #fff;
+    border: 1px dashed #dcd9ed;
+    border-radius: 18px;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.qp-empty-state > div {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.qp-empty-state h3 {
+    color: #252642;
+    font-size: 17px;
+    margin: 0 0 8px;
+}
+
+.qp-empty-state p {
+    color: #89899e;
+    font-size: 13px;
+    margin: 0;
+}
+
+.qp-error {
+    color: #dc5368;
+    background: #fff0f2;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .question-papers-hero {
+        padding: 25px 22px;
+    }
+
+    .question-papers-hero h1 {
+        font-size: 22px;
+    }
+
+    .qp-hero-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+    }
+
+    .qp-papers-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,1184 @@
+
+/* =========================================
+   STUDYDESK - MINIMAL PDF READER
+========================================= */
+
+.pdf-workspace {
+    width: 100%;
+    color: #292944;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.pdf-workspace * {
+    box-sizing: border-box;
+}
+
+/* TOP TOOLBAR */
+
+.pdf-topbar {
+    min-height: 68px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #ffffff;
+    border: 1px solid #e9e7f1;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(37, 35, 75, .035);
+}
+
+.pdf-topbar-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.pdf-file-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    color: #df7189;
+    background: #fff0f3;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.pdf-topbar-title strong {
+    display: block;
+    color: #302e49;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.pdf-topbar-title small {
+    display: block;
+    margin-top: 3px;
+    color: #9996aa;
+    font-size: 10px;
+}
+
+.pdf-topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.pdf-topbar-controls button {
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    color: #6756d5;
+    background: #f5f3ff;
+    border: 1px solid #ebe7ff;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pdf-topbar-controls button:hover:not(:disabled) {
+    color: #ffffff;
+    background: #7563df;
+    transform: translateY(-1px);
+}
+
+.pdf-topbar-controls button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.pdf-page-indicator {
+    min-width: 65px;
+    text-align: center;
+    color: #9692a8;
+    font-size: 11px;
+}
+
+.pdf-page-indicator strong {
+    color: #37334f;
+}
+
+.pdf-toolbar-divider {
+    width: 1px;
+    height: 25px;
+    margin: 0 6px;
+    background: #e9e7f0;
+}
+
+.pdf-zoom-value {
+    min-width: 40px;
+    text-align: center;
+    color: #625d7c;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+/* MAIN TWO-COLUMN LAYOUT */
+
+.pdf-main-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 305px;
+    align-items: stretch;
+    gap: 15px;
+    min-width: 0;
+}
+
+/* DOCUMENT READING AREA */
+
+.pdf-reading-area {
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e9e7f1;
+    border-radius: 13px;
+}
+
+.pdf-canvas-heading {
+    height: 51px;
+    padding: 0 19px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border-bottom: 1px solid #efedf4;
+}
+
+.pdf-canvas-heading span:first-child {
+    color: #9994ad;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+.pdf-canvas-heading span:last-child {
+    color: #77728f;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.pdf-canvas {
+    min-height: 690px;
+    height: calc(100vh - 235px);
+    overflow: auto;
+    padding: 30px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #f0eff5;
+}
+
+.pdf-page-container {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(37, 34, 67, .09),
+                0 15px 35px rgba(37, 34, 67, .12);
+}
+
+.pdf-page-container .react-pdf__Page {
+    display: block;
+}
+
+.pdf-page-container canvas {
+    display: block;
+    max-width: none;
+}
+
+.pdf-overlay-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.pdf-overlay {
+    position: absolute;
+    opacity: .45;
+}
+
+.pdf-render-message {
+    padding: 25px;
+    color: #77728f;
+    font-size: 12px;
+}
+
+/* RIGHT SIDEBAR */
+
+.pdf-sidebar {
+    min-width: 0;
+    padding: 20px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: #ffffff;
+    border: 1px solid #e9e7f1;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(37, 35, 75, .035);
+}
+
+.pdf-sidebar-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #efedf4;
+}
+
+.pdf-sidebar-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: #9484df;
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1.2px;
+}
+
+.pdf-sidebar-heading h3 {
+    margin: 0;
+    color: #302e49;
+    font-size: 17px;
+    font-weight: 850;
+}
+
+.pdf-sidebar-count {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    display: grid;
+    place-items: center;
+    color: #6c5bd3;
+    background: #f1eeff;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 850;
+}
+
+/* ANNOTATION TOOLS */
+
+.pdf-tool-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pdf-tool-section h4,
+.pdf-saved-sidebar-heading h4 {
+    margin: 0;
+    color: #45415f;
+    font-size: 12px;
+    font-weight: 850;
+}
+
+.pdf-tool-hint {
+    margin: -4px 0 3px;
+    color: #a09daf;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.pdf-sidebar-color {
+    min-height: 41px;
+    padding: 0 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #faf9fc;
+    border: 1px solid #eeecf3;
+    border-radius: 9px;
+    color: #68647e;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.pdf-sidebar-color input {
+    width: 26px;
+    height: 25px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.pdf-side-tool {
+    width: 100%;
+    min-height: 41px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 750;
+    text-align: left;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pdf-side-tool:hover:not(:disabled) {
+    transform: translateX(3px);
+}
+
+.pdf-side-tool:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.pdf-tool-symbol {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.7);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.tool-highlight {
+    color: #947014;
+    background: #fff8e2;
+    border-color: #f6edca;
+}
+
+.tool-underline {
+    color: #6b59d5;
+    background: #f3f0ff;
+    border-color: #e8e2ff;
+}
+
+/* COMMENT FIELD */
+
+.pdf-sidebar-comment {
+    padding-top: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pdf-sidebar-comment label {
+    color: #625e7b;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.pdf-sidebar-comment textarea {
+    width: 100%;
+    min-height: 75px;
+    resize: vertical;
+    padding: 10px;
+    color: #393653;
+    background: #faf9fc;
+    border: 1px solid #eae8f1;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.pdf-sidebar-comment textarea:focus {
+    background: #ffffff;
+    border-color: #a092ed;
+    box-shadow: 0 0 0 3px rgba(118, 101, 237, .09);
+}
+
+.pdf-sidebar-comment textarea::placeholder {
+    color: #aaa7b8;
+}
+
+.pdf-save-comment {
+    min-height: 36px;
+    color: #ffffff;
+    background: #7563df;
+    border: none;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pdf-save-comment:hover:not(:disabled) {
+    background: #6250cd;
+    box-shadow: 0 4px 10px rgba(98, 80, 205, .17);
+}
+
+.pdf-save-comment:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.pdf-undo-tool {
+    min-height: 36px;
+    color: #77728d;
+    background: #f8f7fa;
+    border: 1px solid #eeecf3;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pdf-undo-tool:hover:not(:disabled) {
+    color: #6654cf;
+    background: #f2efff;
+}
+
+.pdf-undo-tool:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* SELECTED TEXT */
+
+.pdf-selection-preview {
+    padding: 12px;
+    background: #f7f5ff;
+    border-left: 3px solid #8875e9;
+    border-radius: 7px;
+}
+
+.pdf-selection-preview span {
+    color: #8270d9;
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: .8px;
+}
+
+.pdf-selection-preview p {
+    margin: 7px 0 0;
+    color: #5e5979;
+    font-size: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.pdf-sidebar-message {
+    margin: 0;
+    padding: 10px;
+    color: #6755cb;
+    background: #f3f0ff;
+    border-radius: 7px;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* SAVED MARKS */
+
+.pdf-saved-sidebar {
+    padding-top: 15px;
+    border-top: 1px solid #efedf4;
+}
+
+.pdf-saved-sidebar-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.pdf-saved-sidebar-heading > span {
+    color: #8b82ad;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.pdf-no-marks {
+    padding: 20px 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #faf9fc;
+    border: 1px dashed #e9e6f0;
+    border-radius: 9px;
+}
+
+.pdf-no-marks > span {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 9px;
+    display: grid;
+    place-items: center;
+    color: #7968d8;
+    background: #f0edff;
+    border-radius: 9px;
+    font-size: 17px;
+}
+
+.pdf-no-marks strong {
+    color: #56516f;
+    font-size: 10px;
+}
+
+.pdf-no-marks p {
+    margin: 6px 0 0;
+    color: #a09daf;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.pdf-sidebar-list {
+    max-height: 350px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-right: 3px;
+}
+
+.pdf-sidebar-annotation {
+    padding: 11px;
+    background: #faf9fc;
+    border: 1px solid #eeecf3;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pdf-sidebar-annotation:hover {
+    background: #f5f2ff;
+    border-color: #dcd5ff;
+}
+
+.pdf-sidebar-annotation-active {
+    background: #f4f1ff;
+    border-color: #cfc5ff;
+}
+
+.pdf-sidebar-annotation-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+}
+
+.pdf-mark-type {
+    padding: 4px 7px;
+    border-radius: 5px;
+    font-size: 8px;
+    font-weight: 850;
+    text-transform: uppercase;
+}
+
+.mark-highlight {
+    color: #947014;
+    background: #fff1c6;
+}
+
+.mark-underline {
+    color: #6a58d2;
+    background: #ece8ff;
+}
+
+.mark-comment {
+    color: #287e75;
+    background: #e0f4ee;
+}
+
+.pdf-sidebar-annotation-top small {
+    color: #a09daf;
+    font-size: 9px;
+}
+
+.pdf-sidebar-annotation > p {
+    margin: 0;
+    color: #625d79;
+    font-size: 10px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.pdf-mark-delete {
+    margin-top: 9px;
+    padding: 4px 8px;
+    color: #d46c83;
+    background: #fff0f3;
+    border: 1px solid #ffe2e8;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.pdf-mark-delete:hover {
+    color: #ffffff;
+    background: #df7189;
+}
+
+/* LOADING AND ERROR */
+
+.pdf-loading-state,
+.pdf-error-state {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #e9e7f1;
+    border-radius: 13px;
+    color: #77728f;
+    font-size: 12px;
+}
+
+.pdf-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #ece8ff;
+    border-top-color: #7866e4;
+    border-radius: 50%;
+    animation: pdf-spin .8s linear infinite;
+}
+
+.pdf-error-state h3 {
+    margin: 0;
+    color: #403b5d;
+    font-size: 16px;
+}
+
+.pdf-error-state p {
+    margin: 0;
+}
+
+@keyframes pdf-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .pdf-main-layout {
+        grid-template-columns: minmax(0, 1fr) 275px;
+    }
+
+    .pdf-canvas {
+        padding: 25px 12px;
+    }
+}
+
+@media (max-width: 760px) {
+    .pdf-main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pdf-sidebar {
+        order: 2;
+    }
+
+    .pdf-canvas {
+        height: auto;
+        min-height: 480px;
+        max-height: 75vh;
+    }
+
+    .pdf-sidebar-list {
+        max-height: 280px;
+    }
+}
+
+@media (max-width: 520px) {
+    .pdf-topbar {
+        padding: 11px;
+        flex-wrap: wrap;
+    }
+
+    .pdf-topbar-controls {
+        width: 100%;
+        justify-content: center;
+        padding-top: 9px;
+        border-top: 1px solid #efedf4;
+    }
+
+    .pdf-canvas-heading {
+        padding: 0 12px;
+    }
+
+    .pdf-canvas {
+        min-height: 350px;
+        padding: 15px 8px;
+        justify-content: flex-start;
+    }
+
+    .pdf-page-container {
+        margin: 0 auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pdf-workspace *,
+    .pdf-workspace *::before,
+    .pdf-workspace *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =================================
+   PDF READER - TYPOGRAPHY & SPACING POLISH
+================================= */
+
+/* Top toolbar */
+.pdf-topbar {
+    min-height: 68px;
+    padding: 14px 20px;
+    gap: 18px;
+}
+
+.pdf-topbar button {
+    min-height: 38px;
+    padding: 9px 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pdf-topbar span,
+.pdf-topbar label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Main reading layout */
+.pdf-main-layout {
+    gap: 22px;
+}
+
+/* Reading area */
+.pdf-reading-area {
+    min-width: 0;
+}
+
+.pdf-canvas {
+    padding: 28px;
+}
+
+/* Annotation sidebar */
+.pdf-sidebar {
+    padding: 24px 22px;
+    gap: 22px;
+}
+
+.pdf-sidebar h3 {
+    font-size: 19px;
+    font-weight: 750;
+    margin-bottom: 5px;
+    letter-spacing: -0.4px;
+}
+
+.pdf-sidebar h4 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Sidebar descriptions */
+.pdf-sidebar p,
+.pdf-sidebar label {
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+/* Annotation tools */
+.pdf-sidebar button {
+    min-height: 40px;
+    padding: 10px 13px;
+    font-size: 13.5px;
+    font-weight: 650;
+    border-radius: 10px;
+}
+
+/* Selected text preview */
+.pdf-sidebar textarea {
+    min-height: 90px;
+    padding: 12px;
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+/* Saved annotations */
+.pdf-sidebar .annotation-item {
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+.pdf-sidebar .annotation-item p,
+.pdf-sidebar .annotation-item span {
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+/* Annotation actions */
+.pdf-sidebar button:hover {
+    transform: translateY(-1px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 760px) {
+    .pdf-sidebar {
+        padding: 20px;
+    }
+
+    .pdf-sidebar h3 {
+        font-size: 18px;
+    }
+
+    .pdf-topbar {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+}
+
+/* Make PDF reader use more screen width */
+
+.pdf-reader-page {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.pdf-reader-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 16px 20px;
+    box-sizing: border-box;
+}
+
+/* Reduce outer spacing on the PDF workspace */
+.pdf-workspace {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+/* Keep balanced spacing on smaller screens */
+@media (max-width: 760px) {
+    .pdf-reader-content {
+        padding: 10px;
+    }
+}
+
+/* FULL-WIDTH PDF READER LAYOUT */
+
+.pdf-reader-content {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 12px 24px !important;
+    box-sizing: border-box;
+}
+
+.pdf-workspace {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+
+.pdf-main-layout {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 22px;
+}
+
+@media (max-width: 760px) {
+    .pdf-reader-content {
+        padding: 10px !important;
+    }
+}
+
+
+/* =====================================
+   PDF + FULL HEIGHT ANNOTATION SIDEBAR
+===================================== */
+
+.pdf-workspace {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+.pdf-main-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 360px !important;
+    gap: 24px !important;
+    width: 100% !important;
+    height: calc(100vh - 225px) !important;
+    min-height: 550px;
+    align-items: stretch !important;
+}
+
+/* PDF document */
+.pdf-reading-area {
+    width: 100% !important;
+    min-width: 0;
+    height: 100% !important;
+    overflow: hidden;
+}
+
+.pdf-canvas {
+    width: 100%;
+    height: 100% !important;
+    max-height: none !important;
+    overflow: auto !important;
+}
+
+/* Right annotation workspace */
+.pdf-sidebar {
+    display: flex !important;
+    flex-direction: column;
+    width: 360px !important;
+    min-width: 360px !important;
+    height: 100% !important;
+    max-height: none !important;
+    min-height: 0;
+    position: sticky !important;
+    top: 15px;
+    align-self: stretch !important;
+    overflow-y: auto !important;
+    padding: 26px 24px !important;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e9e8f3;
+    border-radius: 16px;
+}
+
+/* Better separation between sidebar sections */
+.pdf-sidebar > * {
+    flex-shrink: 0;
+    margin-bottom: 18px;
+}
+
+/* Sidebar scrollbar */
+.pdf-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.pdf-sidebar::-webkit-scrollbar-thumb {
+    background: #d8d4e9;
+    border-radius: 10px;
+}
+
+/* Smaller screens */
+@media (max-width: 900px) {
+    .pdf-main-layout {
+        display: flex !important;
+        flex-direction: column;
+        height: auto !important;
+    }
+
+    .pdf-sidebar {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        position: static !important;
+    }
+
+    .pdf-reading-area {
+        height: 650px !important;
+    }
+}
+
+
+/* More comfortable sidebar spacing */
+.pdf-sidebar > * {
+    margin-bottom: 16px;
+}
+
+/* Better scrollbar */
+.pdf-sidebar::-webkit-scrollbar,
+.pdf-canvas::-webkit-scrollbar {
+    width: 6px;
+}
+
+.pdf-sidebar::-webkit-scrollbar-thumb,
+.pdf-canvas::-webkit-scrollbar-thumb {
+    background: #d5d1e8;
+    border-radius: 10px;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .pdf-main-layout {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+    }
+
+    .pdf-reading-area {
+        width: 100%;
+        height: 650px;
+    }
+
+    .pdf-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        max-height: none;
+    }
+}
+
+/* =====================================
+   ANNOTATION SIDEBAR - TWO VIEW DESIGN
+===================================== */
+
+.pdf-sidebar-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #efedf4;
+}
+
+.pdf-sidebar-tabs button {
+    min-height: 46px;
+    width: 100%;
+    padding: 10px 13px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #77728f;
+    background: #faf9fc;
+    border: 1px solid #eeecf3;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pdf-sidebar-tabs button:hover {
+    background: #f3f0ff;
+    color: #6957d2;
+}
+
+.pdf-sidebar-tabs button.active {
+    color: #6957d2;
+    background: #f1eeff;
+    border-color: #dcd5ff;
+}
+
+.pdf-tab-count {
+    margin-left: auto;
+    min-width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    color: #6957d2;
+    background: #ffffff;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+.pdf-edit-view,
+.pdf-saved-view {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 0;
+    animation: pdf-view-enter .22s ease;
+}
+
+@keyframes pdf-view-enter {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Edit view */
+.pdf-edit-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    color: #746b9e;
+    background: #f7f5ff;
+    border: 1px solid #ebe6ff;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Saved view */
+.pdf-saved-view-heading h4 {
+    margin: 0;
+    color: #45415f;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.pdf-saved-view-heading p {
+    margin: 6px 0 0;
+    color: #9691a9;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pdf-saved-view .pdf-sidebar-list {
+    max-height: none;
+    overflow: visible;
+    gap: 12px;
+}
+
+.pdf-saved-view .pdf-sidebar-annotation {
+    padding: 14px;
+    background: #faf9fc;
+    border-radius: 11px;
+}
+
+.pdf-annotation-click-area {
+    cursor: pointer;
+}
+
+.pdf-annotation-click-area p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pdf-back-to-edit {
+    min-height: 42px;
+    padding: 10px 14px;
+    color: #6957d2;
+    background: #f3f0ff;
+    border: 1px solid #e5dfff;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pdf-back-to-edit:hover {
+    background: #eae5ff;
+}
+
+/* Keep sidebar content comfortably scrollable */
+.pdf-sidebar {
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.pdf-sidebar-tabs,
+.pdf-sidebar-heading {
+    flex-shrink: 0;
+}
